@@ -121,7 +121,7 @@ claude plugin validate . --strict
 claude --plugin-dir ./plugin
 ```
 
-check the manifests, then start a session with the plugin loaded from the folder, without installing it. A user gets a change of the plugin or of the skill when the version changes: it ships with a release.
+check the manifests, then start a session with the plugin loaded from the folder, without installing it. `plugin/.claude-plugin/icon.png` is the icon of the listing in the Claude directory: the directory takes it the first time the plugin is submitted, and a later change does not reach the listing. A user gets a change of the plugin or of the skill when the version changes: it ships with a release.
 
 ### Releasing
 
@@ -136,6 +136,8 @@ check the manifests, then start a session with the plugin loaded from the folder
 - [MCP setup on mailprobe.dev](https://mailprobe.dev/api-docs/#mcp)
 - [MailProbe skill on Agensi](https://www.agensi.io/skills/mailprobe-verify-email-addresses-from-your-agent)
 - [Model Context Protocol specification](https://modelcontextprotocol.io/specification/2026-07-28)
+- [MailProbe privacy policy](https://mailprobe.dev/privacy/)
+- [MailProbe terms of service](https://mailprobe.dev/terms/)
 
 ## Support
 
