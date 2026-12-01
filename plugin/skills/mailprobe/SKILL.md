@@ -64,4 +64,4 @@ A refusal comes back as a sentence that says what to change.
 - **A domain that free credits do not cover.** The message names the domain, and nothing was charged. Take its addresses out of the call and tell the user: they are verified once the account has bought credits.
 - **Rate limit.** Wait the delay given, then send the same call.
 - **MailProbe could not complete the call.** Try once more, then report it.
-- **No API key, or a key that is refused.** In Claude Code with the MailProbe plugin, the key is the "MailProbe API key" option of the plugin: `/plugin`, Installed tab, mailprobe, Configure options. Elsewhere it is the `Authorization: Bearer mp_live_...` header in the configuration of the MCP server. The user sets it there: never ask for the key in the conversation.
+- **No API key, or a key that is refused.** In Claude Code with the MailProbe plugin, the key is the "MailProbe API key" option of the plugin: `/plugin`, Installed tab, mailprobe, Configure options. The user sets it there: never ask for the key in the conversation.

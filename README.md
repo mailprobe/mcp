@@ -121,7 +121,7 @@ claude plugin validate . --strict
 claude --plugin-dir ./plugin
 ```
 
-check the manifests, then start a session with the plugin loaded from the folder, without installing it. `plugin/.claude-plugin/icon.png` is the icon of the listing in the Claude directory: the directory takes it the first time the plugin is submitted, and a later change does not reach the listing. A user gets a change of the plugin or of the skill when the version changes: it ships with a release.
+check the manifests, then start a session with the plugin loaded from the folder, without installing it. `plugin/.claude-plugin/icon.png` is the icon of the listing in the Claude directory: the directory takes it the first time the plugin is submitted, and a later change does not reach the listing. `plugin/README.md` is the page of the plugin in the directory, and the directory refuses a plugin whose README or skill tells to add a server the plugin does not declare: they name only `https://mailprobe.dev/mcp`, never the local server nor a command that adds one. A user gets a change of the plugin or of the skill when the version changes: it ships with a release.
 
 ### Releasing
 
