@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3 (2026-12-17)
+
+- The MailProbe API has its own address, `https://api.mailprobe.dev`: the local server calls `https://api.mailprobe.dev/v1`, and the plugin, the skill and the README give the remote server at `https://api.mailprobe.dev/mcp`. The previous addresses, `https://mailprobe.dev/api/v1` and `https://mailprobe.dev/mcp`, keep working: a client set up with them has nothing to change.
+
 ## 1.1.2 (2026-11-02)
 
 - The repository moved to the MailProbe organization: [github.com/mailprobe/mcp](https://github.com/mailprobe/mcp). The package, the plugin and the skill point there, and the plugin installs with `/plugin marketplace add mailprobe/mcp`; the old address redirects.

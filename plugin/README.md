@@ -4,7 +4,7 @@ Verify email addresses from Claude Code, in real time and without sending anythi
 
 ## What it contains
 
-- **The MailProbe MCP server**, `https://mailprobe.dev/mcp`, run by MailProbe. Nothing runs on your computer: the plugin connects Claude Code to this server. Its two tools:
+- **The MailProbe MCP server**, `https://api.mailprobe.dev/mcp`, run by MailProbe. Nothing runs on your computer: the plugin connects Claude Code to this server. Its two tools:
   - `verify_emails` verifies 1 to 20 addresses per call. Each address actually probed costs one credit of your account.
   - `get_credits` returns the credit balance of your account, for free.
 - **The `mailprobe` skill**, which tells Claude how to read a result, what a call costs and how to go through a list.
@@ -17,7 +17,7 @@ Verify email addresses from Claude Code, in real time and without sending anythi
 
 ## Data
 
-- The addresses Claude verifies are sent to `https://mailprobe.dev/mcp`, with your API key in the `Authorization` header. MailProbe processes them in real time, on OVHcloud servers in France, and does not store them once the response is sent. No result is cached or reused.
+- The addresses Claude verifies are sent to `https://api.mailprobe.dev/mcp`, with your API key in the `Authorization` header. MailProbe processes them in real time, on OVHcloud servers in France, and does not store them once the response is sent. No result is cached or reused.
 - Technical logs keep the domain of an address, never the address itself, for up to 90 days.
 - [Privacy policy](https://mailprobe.dev/privacy/) · [Terms of service](https://mailprobe.dev/terms/)
 

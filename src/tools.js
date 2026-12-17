@@ -1,6 +1,6 @@
 // The tools of the server: what the model reads, and what a call does.
 //
-// MailProbe also runs a remote MCP server, at https://mailprobe.dev/mcp. The instructions
+// MailProbe also runs a remote MCP server, at https://api.mailprobe.dev/mcp. The instructions
 // and the tool definitions below are its own, word for word: an assistant finds the same
 // tools whichever server its client reaches. `npm run check-tools` compares them.
 import { ApiError } from './api.js';
@@ -12,7 +12,7 @@ export const INSTRUCTIONS =
   'risky and unknown call for a human decision. Each address actually probed costs one credit of the account; ' +
   'get_credits returns the balance.';
 
-// The bound of POST /api/v1/verify. The API has the last word: beyond it, it refuses.
+// The bound of POST /v1/verify. The API has the last word: beyond it, it refuses.
 export const MAX_EMAILS = 20;
 
 export const TOOLS = [

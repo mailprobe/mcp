@@ -40,7 +40,7 @@ test('verify_emails sends the addresses as they are, asks for an answer within 5
     assert.deepEqual(result.structuredContent, { results: emails.map(entry) });
     assert.deepEqual(JSON.parse(text(result)), result.structuredContent);
     const [call] = t.api.calls;
-    assert.equal(`${call.method} ${call.path}`, 'POST /api/v1/verify');
+    assert.equal(`${call.method} ${call.path}`, 'POST /v1/verify');
     // MCP clients give up on a tool call after a minute: the API is asked to answer before.
     assert.deepEqual(call.json, { emails, timeout: 55 });
     assert.equal(call.headers.authorization, 'Bearer mp_live_test');
@@ -56,7 +56,7 @@ test('get_credits returns the balance of the account', async () => {
   try {
     const result = await t.call('get_credits', {});
     assert.deepEqual(result.structuredContent, CREDITS);
-    assert.deepEqual(t.api.calls.map((call) => `${call.method} ${call.path}`), ['GET /api/v1/credits']);
+    assert.deepEqual(t.api.calls.map((call) => `${call.method} ${call.path}`), ['GET /v1/credits']);
     assert.equal(t.api.calls[0].headers['content-type'], undefined);
   } finally {
     await t.close();
@@ -231,7 +231,7 @@ test('without an API key the API is not called', async () => {
 });
 
 test('an unreachable API is reported as such', async () => {
-  const client = createClient({ apiKey: 'k', baseUrl: 'http://127.0.0.1:9/api/v1', userAgent: 'test' });
+  const client = createClient({ apiKey: 'k', baseUrl: 'http://127.0.0.1:9/v1', userAgent: 'test' });
   const { callTool } = createTools({ api: client, hasKey: true });
   const result = await callTool('get_credits', {}, { signal: new AbortController().signal });
   assert.equal(result.isError, true);

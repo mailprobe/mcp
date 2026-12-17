@@ -1,7 +1,7 @@
 // The address of the remote MailProbe server, and the tools the README and the skill name:
 // the tests compare them with the tools of this package.
 
-export const SERVER_URL = 'https://mailprobe.dev/mcp';
+export const SERVER_URL = 'https://api.mailprobe.dev/mcp';
 
 /** The tools of the README: the first cell of each row of its Tools table, in order. */
 export function readmeTools(readme) {

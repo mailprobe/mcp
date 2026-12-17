@@ -2,7 +2,7 @@
 name: mailprobe
 description: Verify email addresses with the MailProbe tools. Use when the user asks whether an email address exists or can receive mail, wants a mailing list, a file of contacts or sign-up addresses cleaned before sending, or wants disposable, role-based or mistyped addresses found, for one address or for a whole list.
 license: MIT
-compatibility: Needs the MailProbe MCP server, https://mailprobe.dev/mcp, and a MailProbe API key.
+compatibility: Needs the MailProbe MCP server, https://api.mailprobe.dev/mcp, and a MailProbe API key.
 ---
 
 # MailProbe
@@ -13,7 +13,7 @@ The MailProbe tools check, in real time, whether email addresses exist and can r
 
 - **The addresses are sent to MailProbe**, on OVHcloud servers in France. The API keeps nothing: an address is processed in memory and gone when the response is sent.
 - **Each address costs a credit.** One credit per address actually probed, taken from the account of the API key. `get_credits` is free. A new account starts with 100 credits.
-- **No MailProbe tool in the list** means the MailProbe MCP server, https://mailprobe.dev/mcp, is not connected: in Claude Code, the MailProbe plugin connects it once enabled in `/plugin`.
+- **No MailProbe tool in the list** means the MailProbe MCP server, https://api.mailprobe.dev/mcp, is not connected: in Claude Code, the MailProbe plugin connects it once enabled in `/plugin`.
 
 ## The two tools
 

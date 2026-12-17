@@ -6,7 +6,7 @@ Official [Model Context Protocol](https://modelcontextprotocol.io) server of the
 
 There are two ways to reach it, with the same two tools:
 
-- the **remote server** that MailProbe runs at `https://mailprobe.dev/mcp`, for a client that connects to a remote server and can send a header: nothing to install;
+- the **remote server** that MailProbe runs at `https://api.mailprobe.dev/mcp`, for a client that connects to a remote server and can send a header: nothing to install;
 - the **local server** of this package, `npx -y mailprobe-mcp`, for a client that starts its servers on your computer.
 
 This repository also holds the Claude Code plugin and the skill that tells an assistant how to read a result and how to go through a list.
@@ -22,7 +22,7 @@ This repository also holds the Claude Code plugin and the skill that tells an as
 The key goes in the `Authorization` header. In Claude Code:
 
 ```bash
-claude mcp add --transport http mailprobe https://mailprobe.dev/mcp --header "Authorization: Bearer mp_live_..."
+claude mcp add --transport http mailprobe https://api.mailprobe.dev/mcp --header "Authorization: Bearer mp_live_..."
 ```
 
 In Cursor, in `.cursor/mcp.json`:
@@ -31,7 +31,7 @@ In Cursor, in `.cursor/mcp.json`:
 {
   "mcpServers": {
     "mailprobe": {
-      "url": "https://mailprobe.dev/mcp",
+      "url": "https://api.mailprobe.dev/mcp",
       "headers": { "Authorization": "Bearer mp_live_..." }
     }
   }
@@ -121,7 +121,7 @@ claude plugin validate . --strict
 claude --plugin-dir ./plugin
 ```
 
-check the manifests, then start a session with the plugin loaded from the folder, without installing it. `plugin/.claude-plugin/icon.png` is the icon of the listing in the Claude directory: the directory takes it the first time the plugin is submitted, and a later change does not reach the listing. `plugin/README.md` is the page of the plugin in the directory, and the directory refuses a plugin whose README or skill tells to add a server the plugin does not declare: they name only `https://mailprobe.dev/mcp`, never the local server nor a command that adds one. A user gets a change of the plugin or of the skill when the version changes: it ships with a release.
+check the manifests, then start a session with the plugin loaded from the folder, without installing it. `plugin/.claude-plugin/icon.png` is the icon of the listing in the Claude directory: the directory takes it the first time the plugin is submitted, and a later change does not reach the listing. `plugin/README.md` is the page of the plugin in the directory, and the directory refuses a plugin whose README or skill tells to add a server the plugin does not declare: they name only `https://api.mailprobe.dev/mcp`, never the local server nor a command that adds one. A user gets a change of the plugin or of the skill when the version changes: it ships with a release.
 
 ### Releasing
 

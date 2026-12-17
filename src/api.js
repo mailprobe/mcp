@@ -1,6 +1,6 @@
 // The MailProbe API, as the tools need it: verify addresses, read the credit balance.
 
-export const DEFAULT_BASE_URL = 'https://mailprobe.dev/api/v1';
+export const DEFAULT_BASE_URL = 'https://api.mailprobe.dev/v1';
 
 // MCP clients give up on a tool call after a minute, and a call they cancel returns
 // nothing while the verdicts already in are charged. A tool call therefore answers within

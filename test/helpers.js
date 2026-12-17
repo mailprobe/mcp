@@ -41,10 +41,10 @@ export async function fakeApi(respond = () => undefined) {
       res.end(custom.text === undefined ? JSON.stringify(custom.body ?? {}) : custom.text);
       return;
     }
-    if (req.method === 'POST' && req.url === '/api/v1/verify') {
+    if (req.method === 'POST' && req.url === '/v1/verify') {
       res.writeHead(200, { 'content-type': 'application/json' });
       res.end(JSON.stringify(call.json.emails.map(entry)));
-    } else if (req.method === 'GET' && req.url === '/api/v1/credits') {
+    } else if (req.method === 'GET' && req.url === '/v1/credits') {
       res.writeHead(200, { 'content-type': 'application/json' });
       res.end(JSON.stringify(CREDITS));
     } else {
@@ -55,7 +55,7 @@ export async function fakeApi(respond = () => undefined) {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   return {
     calls,
-    url: `http://127.0.0.1:${server.address().port}/api/v1`,
+    url: `http://127.0.0.1:${server.address().port}/v1`,
     close: () => new Promise((resolve) => { server.closeAllConnections(); server.close(resolve); }),
   };
 }
