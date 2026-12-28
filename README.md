@@ -38,6 +38,8 @@ In Cursor, in `.cursor/mcp.json`:
 }
 ```
 
+In the Claude apps (claude.ai, Claude Desktop and Cowork), [add a custom connector](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) with the address `https://api.mailprobe.dev/mcp`. Choose **API key** as the sign-in method, even if Claude suggests **No sign-in**, and paste your key, sent as `Authorization: Bearer`. If the dialog does not offer **API key**, add an `authorization` request header with the value `Bearer mp_live_...`. On a Claude Team or Enterprise plan, an owner adds the connector, and everyone who uses it draws on the credits of that key.
+
 Any other client that connects to a remote MCP server and can send a header works the same way.
 
 ### Local server
@@ -56,7 +58,7 @@ The key goes in the `MAILPROBE_API_KEY` environment variable, and the server nee
 }
 ```
 
-The Claude and ChatGPT apps connect to a remote server only through an OAuth sign-in, which MailProbe does not offer yet. Claude Desktop takes the local server above; elsewhere, MailProbe is available through [Zapier MCP](https://zapier.com/apps/mailprobe/integrations).
+ChatGPT connects to a remote server only through an OAuth sign-in, which MailProbe does not offer yet: there, MailProbe is available through [Zapier MCP](https://zapier.com/apps/mailprobe/integrations).
 
 ### Claude Code plugin
 
@@ -80,13 +82,13 @@ Then ask for what you need: "does jane@example.com exist?", "check the addresses
 | `verify_emails` | Verifies 1 to 20 addresses and returns one result per address, in the order given: `status` (`valid`, `invalid`, `risky` or `unknown`), a `score` from 0 to 100, the `reason` of a verdict that is not plainly deliverable, the `disposable`, `role_based`, `free_provider` and `catch_all` flags, and `did_you_mean` for a likely typo |
 | `get_credits` | Returns the credits left on the account of the API key |
 
-The fields of a result are those of the API: see the [API documentation](https://mailprobe.dev/api-docs/).
+The fields of a result are those of the API: see the [API documentation](https://mailprobe.dev/api-docs/). Each tool also declares them in its `outputSchema`, for a client that writes code or checks what it receives.
 
 ## How it behaves
 
 - **Nothing is sent to the address.** MailProbe checks the syntax, the mail servers of the domain, then asks the mail server whether the mailbox exists, and stops there.
 - **Nothing is stored.** An address verified through the API is processed in memory and gone when the response is sent. No result is reused for a later request.
-- **The same tools on both servers.** The local server carries the instructions and the tool definitions of the remote one, word for word, and words a refusal the same way. It adds nothing between the assistant and the API: it sends the addresses to `https://mailprobe.dev/api/v1` and returns the answer.
+- **The same tools on both servers.** The local server carries the instructions and the tool definitions of the remote one, word for word, and words a refusal the same way. It adds nothing between the assistant and the API: it sends the addresses to `https://api.mailprobe.dev/v1` and returns the answer.
 - **Credits.** One credit per address actually probed, taken from your account as with the API. An address repeated in the same call, an entry that is not a well-formed address, an address that has no verdict yet when the call answers and one whose server refused the connection cost nothing. `get_credits` is free.
 - **Rate limit.** The API accepts 60 calls per minute for an API key, and a call of 20 addresses counts as one. A refused call gives the number of seconds to wait. The local server waits by itself and tries again, twice at most, only for delays of 30 seconds or less and only while the call can still answer in time; otherwise the assistant gets the delay to wait.
 - **Response time.** A call answers within about 55 seconds, on both servers, because MCP clients give up on a tool call after a minute. An address that has no verdict yet at that point comes back `unknown` with the reason `timeout`, at no charge: send it again.

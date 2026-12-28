@@ -7,7 +7,7 @@ export const BIN = fileURLToPath(new URL('../bin/mailprobe-mcp.js', import.meta.
 
 export const CREDITS = { credits: 87 };
 
-/** The entry the fake API returns for an address: the fields of a real result that the tests read. */
+/** The entry the fake API returns for an address: every field of a real result, in the order of the API. */
 export const entry = (email) => ({
   email,
   result: 'deliverable',
@@ -16,11 +16,41 @@ export const entry = (email) => ({
   catch_all: false,
   reason: null,
   retry_after: null,
+  smtp_code: 250,
+  smtp_enhanced_code: null,
+  syntax: true,
+  mx_found: true,
+  smtp_check: true,
   disposable: false,
   role_based: false,
   free_provider: false,
   did_you_mean: null,
+  mx_records: ['mx1.example.com'],
 });
+
+/**
+ * The first difference between a value and a schema, or null: the part of JSON Schema the
+ * tools use (type, enum, properties, required, items).
+ */
+export function mismatch(schema, value, at = '$') {
+  const type = value === null ? 'null' : Array.isArray(value) ? 'array' : Number.isInteger(value) ? 'integer' : typeof value;
+  if (![schema.type].flat().includes(type)) return `${at} is ${type}, not ${schema.type}`;
+  if (schema.enum && !schema.enum.includes(value)) return `${at} is ${JSON.stringify(value)}, not one of ${schema.enum}`;
+  if (type === 'object') {
+    for (const name of schema.required ?? []) if (!(name in value)) return `${at}.${name} is missing`;
+    if (schema.additionalProperties === false) {
+      for (const name of Object.keys(value)) if (!(name in schema.properties)) return `${at}.${name} is not expected`;
+    }
+  }
+  const children = type === 'object'
+    ? Object.entries(schema.properties ?? {}).filter(([name]) => name in value).map(([name, child]) => [child, value[name], `${at}.${name}`])
+    : type === 'array' && schema.items ? value.map((item, n) => [schema.items, item, `${at}[${n}]`]) : [];
+  for (const [child, item, where] of children) {
+    const found = mismatch(child, item, where);
+    if (found) return found;
+  }
+  return null;
+}
 
 /**
  * Starts a fake API. Every request is recorded in `calls`, with its JSON body.

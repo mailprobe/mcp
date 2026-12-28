@@ -15,6 +15,42 @@ export const INSTRUCTIONS =
 // The bound of POST /v1/verify. The API has the last word: beyond it, it refuses.
 export const MAX_EMAILS = 20;
 
+// One entry of the answer of verify_emails: the fields of a result of the API, for a client
+// that writes code or checks what it receives. Loose on purpose: the official client drops an
+// answer that does not match, once its credits are spent, and this package stays as it is on
+// the user's computer while the API moves. So `reason` does not list its values, which grow
+// with time, and an extra field is accepted.
+const RESULT_SCHEMA = {
+  type: 'object',
+  properties: {
+    email: { type: 'string', description: 'The address, lower-cased and trimmed.' },
+    status: { type: 'string', enum: ['valid', 'invalid', 'risky', 'unknown'], description: 'The verdict to act on.' },
+    score: { type: 'integer', description: 'Confidence, from 0 to 100.' },
+    result: {
+      type: 'string',
+      enum: ['deliverable', 'undeliverable', 'catch-all', 'unknown'],
+      description: 'The raw verdict behind `status`.',
+    },
+    reason: {
+      type: ['string', 'null'],
+      description: 'What explains the verdict, such as accept_all, greylisting or no_mx; null when there is nothing to add.',
+    },
+    retry_after: { type: ['integer', 'null'], description: 'Seconds to wait before another check, when one is advised.' },
+    did_you_mean: { type: ['string', 'null'], description: 'The domain probably meant, when the one given looks like a typo.' },
+    catch_all: { type: 'boolean', description: 'The domain accepts every address, so the mailbox cannot be confirmed.' },
+    disposable: { type: 'boolean', description: 'The address belongs to a disposable email service.' },
+    role_based: { type: 'boolean', description: 'A role, such as info or support, rather than a person.' },
+    free_provider: { type: 'boolean', description: 'The domain belongs to a free mailbox provider.' },
+    syntax: { type: 'boolean', description: 'The address is well formed.' },
+    mx_found: { type: 'boolean', description: 'The domain has usable mail servers.' },
+    smtp_check: { type: 'boolean', description: 'A mail server was reached and answered.' },
+    smtp_code: { type: ['integer', 'null'], description: 'The SMTP code it answered.' },
+    smtp_enhanced_code: { type: ['string', 'null'], description: 'The enhanced status code of that answer, such as 5.1.1.' },
+    mx_records: { type: 'array', items: { type: 'string' }, description: 'The mail servers of the domain, in priority order.' },
+  },
+  required: ['email', 'status', 'score', 'reason', 'did_you_mean'],
+};
+
 export const TOOLS = [
   {
     name: 'verify_emails',
@@ -41,6 +77,13 @@ export const TOOLS = [
       required: ['emails'],
       additionalProperties: false,
     },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        results: { type: 'array', items: RESULT_SCHEMA, description: 'One result per address, in input order.' },
+      },
+      required: ['results'],
+    },
     // Read-only: the tool questions mail servers and changes no data. `title` is repeated
     // in the annotations for the clients from before 2025-06-18, which only read that one.
     annotations: { title: 'Verify Email Addresses', readOnlyHint: true, openWorldHint: true },
@@ -52,6 +95,11 @@ export const TOOLS = [
       'Returns the number of verification credits left on the MailProbe account that owns the API key. ' +
       'Reading the balance uses no credit.',
     inputSchema: { type: 'object', additionalProperties: false },
+    outputSchema: {
+      type: 'object',
+      properties: { credits: { type: 'integer', description: 'Credits left; 0 when they have expired.' } },
+      required: ['credits'],
+    },
     annotations: { title: 'Get Credit Balance', readOnlyHint: true, openWorldHint: false },
   },
 ];

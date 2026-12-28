@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 (2026-12-28)
+
+- The two tools declare the format of their answers (`outputSchema`): a client that writes code, or checks what it receives, knows the fields before the first call. The answers themselves do not change.
+- README: the Claude apps (claude.ai, Claude Desktop and Cowork) connect to the remote server with an API key, through a custom connector. ChatGPT still asks for an OAuth sign-in, which MailProbe does not offer yet.
+
 ## 1.1.3 (2026-12-17)
 
 - The MailProbe API has its own address, `https://api.mailprobe.dev`: the local server calls `https://api.mailprobe.dev/v1`, and the plugin, the skill and the README give the remote server at `https://api.mailprobe.dev/mcp`. The previous addresses, `https://mailprobe.dev/api/v1` and `https://mailprobe.dev/mcp`, keep working: a client set up with them has nothing to change.

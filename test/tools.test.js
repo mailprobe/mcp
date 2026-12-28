@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 import { createClient } from '../src/api.js';
 import { MAX_EMAILS, createTools } from '../src/tools.js';
-import { CREDITS, entry, fakeApi } from './helpers.js';
+import { CREDITS, entry, fakeApi, mismatch } from './helpers.js';
 
 /** The tools wired to a fake API, with waits that do not wait: they move the clock of the client. */
 async function setup({ respond, hasKey = true } = {}) {
@@ -58,6 +58,33 @@ test('get_credits returns the balance of the account', async () => {
     assert.deepEqual(result.structuredContent, CREDITS);
     assert.deepEqual(t.api.calls.map((call) => `${call.method} ${call.path}`), ['GET /v1/credits']);
     assert.equal(t.api.calls[0].headers['content-type'], undefined);
+  } finally {
+    await t.close();
+  }
+});
+
+// The official client drops an answer that does not match the schema of its tool, once the
+// credits are spent: what the API returns, today or later, has to go through.
+test('an answer matches the output schema of its tool, whatever the verdict', async () => {
+  const verdicts = [
+    {},
+    { result: 'undeliverable', status: 'invalid', score: 0, smtp_code: 550, smtp_enhanced_code: '5.1.1' },
+    { result: 'undeliverable', status: 'invalid', score: 0, reason: 'invalid_syntax', smtp_code: null, syntax: false, mx_found: false, smtp_check: false, mx_records: [] },
+    { result: 'catch-all', status: 'risky', score: 45, reason: 'accept_all', catch_all: true, did_you_mean: 'gmail.com' },
+    { result: 'unknown', status: 'unknown', score: 50, reason: 'greylisting', retry_after: 300, smtp_code: 451, smtp_enhanced_code: '4.7.1' },
+    // A reason and a field the API does not have yet: this package stays installed while the API moves.
+    { result: 'unknown', status: 'unknown', score: 30, reason: 'a_new_reason', a_new_field: { any: 'value' } },
+  ];
+  const t = await setup({ respond: (call) => (call.method === 'POST' ? { status: 200, body: call.json.emails.map((email, n) => ({ ...entry(email), ...verdicts[n] })) } : undefined) });
+  try {
+    const schema = (name) => t.tools.find((tool) => tool.name === name).outputSchema;
+    const results = (await t.call('verify_emails', { emails: verdicts.map((_, n) => `a${n}@example.com`) })).structuredContent;
+    assert.equal(results.results.length, verdicts.length);
+    assert.equal(mismatch(schema('verify_emails'), results), null);
+    assert.equal(mismatch(schema('get_credits'), (await t.call('get_credits', {})).structuredContent), null);
+    // Every field of a result is declared, and the check above does see a difference.
+    assert.deepEqual(Object.keys(schema('verify_emails').properties.results.items.properties).sort(), Object.keys(entry('jane@example.com')).sort());
+    assert.equal(mismatch(schema('verify_emails'), { results: [{ ...entry('jane@example.com'), score: '95' }] }), '$.results[0].score is string, not integer');
   } finally {
     await t.close();
   }
@@ -264,6 +291,7 @@ test('the tools describe themselves the way a client expects', async () => {
       assert.equal(tool.annotations.readOnlyHint, true);
       assert.equal(tool.inputSchema.type, 'object');
       assert.equal(tool.inputSchema.additionalProperties, false);
+      assert.equal(tool.outputSchema.type, 'object');
     }
     assert.equal(t.tools[0].inputSchema.properties.emails.maxItems, MAX_EMAILS);
   } finally {
