@@ -19,7 +19,7 @@ This repository also holds the Claude Code plugin and the skill that tells an as
 
 ### Remote server
 
-The key goes in the `Authorization` header. In Claude Code:
+The key goes in the `Authorization` header, as `Bearer mp_live_...`, or on its own in an `x-api-key` header. In Claude Code:
 
 ```bash
 claude mcp add --transport http mailprobe https://api.mailprobe.dev/mcp --header "Authorization: Bearer mp_live_..."
@@ -38,7 +38,7 @@ In Cursor, in `.cursor/mcp.json`:
 }
 ```
 
-In the Claude apps (claude.ai, Claude Desktop and Cowork), [add a custom connector](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) with the address `https://api.mailprobe.dev/mcp`. Choose **API key** as the sign-in method, even if Claude suggests **No sign-in**, and paste your key, sent as `Authorization: Bearer`. If the dialog does not offer **API key**, add an `authorization` request header with the value `Bearer mp_live_...`. On a Claude Team or Enterprise plan, an owner adds the connector, and everyone who uses it draws on the credits of that key.
+In the Claude apps (claude.ai, Claude Desktop and Cowork), [add a custom connector](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) with the address `https://api.mailprobe.dev/mcp`. Choose **API key** as the sign-in method, even if Claude suggests **No sign-in**, and paste your key, sent as `Authorization: Bearer`. If the dialog does not offer **API key**, add an `x-api-key` request header with your key as its value. On a Claude Team or Enterprise plan, an owner adds the connector, and everyone who uses it draws on the credits of that key.
 
 Any other client that connects to a remote MCP server and can send a header works the same way.
 
