@@ -1,5 +1,7 @@
 # mailprobe-mcp
 
+[![mailprobe/mcp MCP server](https://glama.ai/mcp/servers/mailprobe/mcp/badges/score.svg)](https://glama.ai/mcp/servers/mailprobe/mcp)
+
 Official [Model Context Protocol](https://modelcontextprotocol.io) server of the [MailProbe API](https://mailprobe.dev/api-docs/). Your AI assistant checks whether email addresses exist and can receive mail, in real time and without sending anything: one address, or a list before a campaign. Verification runs on OVHcloud servers in France, and the API stores no address.
 
 [Installation](#installation) · [Tools](#tools) · [How it behaves](#how-it-behaves) · [Development](#development)
