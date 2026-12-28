@@ -57,12 +57,12 @@ export const TOOLS = [
     title: 'Verify Email Addresses',
     description:
       'Checks whether email addresses exist and can receive mail, in real time and without sending anything. ' +
-      'Returns one result per address, in input order. Act on `status`: `valid` is safe to send, `invalid` must not ' +
-      'be used, `risky` is accepted but uncertain (catch-all domain, role or disposable address, provider that blocks ' +
-      'probing) and `unknown` could not be determined. `score` is a 0-100 confidence value, `reason` explains a ' +
-      'verdict that is not plainly deliverable and `did_you_mean` suggests a fix for a likely typo. ' +
+      'Returns one result per address, in input order. `status` is the verdict: `valid` is safe to send, `invalid` ' +
+      'cannot receive mail, `risky` is accepted but uncertain (catch-all domain, role or disposable address, provider ' +
+      'that blocks probing) and `unknown` could not be determined. `score` is a 0-100 confidence value, `reason` ' +
+      'explains a verdict that is not plainly deliverable and `did_you_mean` suggests a fix for a likely typo. ' +
       'One credit per address actually probed: duplicates and malformed addresses are free. ' +
-      `At most ${MAX_EMAILS} addresses per call: split a longer list into several calls.`,
+      `At most ${MAX_EMAILS} addresses per call; a longer list takes several calls.`,
     inputSchema: {
       type: 'object',
       properties: {
