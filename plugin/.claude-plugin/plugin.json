@@ -4,7 +4,7 @@
   "version": "1.2.0",
   "description": "Verify email addresses in real time from your assistant: deliverability, disposable and role addresses, typo fixes. Nothing is sent to the address. Hosted in the EU.",
   "author": {
-    "name": "Jamal Tantaoui",
+    "name": "MailProbe",
     "email": "contact@mailprobe.dev",
     "url": "https://mailprobe.dev"
   },
